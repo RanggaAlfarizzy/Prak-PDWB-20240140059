@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cyberpunk Edgerunner ID</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Download Card -->
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Orbitron',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      overflow:hidden;
+
+      /* BACKGROUND */
+      background:url('Cyberpunk.jpeg') center/cover no-repeat fixed;
+    }
+
+    /* Overlay */
+
+    .overlay{
+      position:absolute;
+      inset:0;
+
+      background:rgba(0,0,0,0.65);
+
+      backdrop-filter:blur(5px);
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      padding:30px;
+    }
+
+    /* Flip Container */
+
+    .scene{
+      width:100%;
+      max-width:1100px;
+
+      height:700px;
+
+      perspective:2000px;
+    }
+
+    /* Card */
+
+    .flip-card{
+      width:100%;
+      height:100%;
+
+      position:relative;
+
+      transform-style:preserve-3d;
+
+      transition:
+      transform 1.2s cubic-bezier(.68,-0.55,.27,1.55);
+    }
+
+    .flip-card.flipped{
+      transform:rotateY(180deg);
+    }
+
+    /* Front & Back */
+
+    .card-face{
+      position:absolute;
+
+      width:100%;
+      height:100%;
+
+      backface-visibility:hidden;
+
+      border-radius:35px;
+
+      overflow:hidden;
+
+      background:rgba(15,15,25,0.55);
+
+      backdrop-filter:blur(12px);
+
+      border:1px solid rgba(255,255,255,0.1);
+
+      box-shadow:
+      0 0 20px rgba(0,255,255,0.25),
+      0 0 45px rgba(255,0,255,0.15);
+    }
+
+    .card-back{
+      transform:rotateY(180deg);
+    }
+
+    /* Neon */
+
+    .neon{
+      color:#00f7ff;
+
+      text-shadow:
+      0 0 5px #00f7ff,
+      0 0 10px #00f7ff,
+      0 0 20px #00f7ff;
+    }
+
+    .pink{
+      color:#ff2cdf;
+
+      text-shadow:
+      0 0 5px #ff2cdf,
+      0 0 10px #ff2cdf;
+    }
+
+    /* Input */
+
+    .cyber-input{
+      width:100%;
+
+      padding:15px;
+
+      border-radius:15px;
+
+      background:rgba(255,255,255,0.05);
+
+      border:1px solid rgba(0,247,255,0.3);
+
+      color:white;
+
+      transition:0.3s;
+    }
+
+    .cyber-input:focus{
+      outline:none;
+
+      border-color:#00f7ff;
+
+      box-shadow:
+      0 0 10px #00f7ff;
+    }
+
+    /* Button */
+
+    .cyber-btn{
+      background:linear-gradient(90deg,#00f7ff,#ff2cdf);
+
+      color:white;
+
+      font-weight:bold;
+
+      transition:0.3s;
+
+      box-shadow:
+      0 0 15px rgba(0,247,255,0.4);
+    }
+
+    .cyber-btn:hover{
+      transform:scale(1.04);
+
+      box-shadow:
+      0 0 20px #00f7ff,
+      0 0 35px #ff2cdf;
+    }
+
+    /* Scanline */
+
+    .scanline::before{
+      content:"";
+
+      position:absolute;
+      inset:0;
+
+      background:
+      repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.03),
+      rgba(255,255,255,0.03) 1px,
+      transparent 2px,
+      transparent 4px
+      );
+
+      pointer-events:none;
+    }
+
+    /* Typing */
+
+    .typing{
+      overflow:hidden;
+      white-space:nowrap;
+
+      border-right:2px solid #00f7ff;
+
+      width:0;
+
+      animation:
+      typing 3s steps(30,end) forwards,
+      blink .8s infinite;
+    }
+
+    @keyframes typing{
+      from{
+        width:0;
+      }
+      to{
+        width:100%;
+      }
+    }
+
+    @keyframes blink{
+      50%{
+        border-color:transparent;
+      }
+    }
+
+  </style>
+
+</head>
+<body>
+
+<div class="overlay">
+
+  <div class="scene">
+
+    <div id="flipCard" class="flip-card">
+
+      <!-- ================= FORM SIDE ================= -->
+
+      <div class="card-face scanline p-10 text-white flex flex-col justify-center">
+
+        <div class="text-center mb-10">
+
+          <h1 class="text-5xl md:text-7xl font-black neon tracking-[10px]">
+            CYBER ID
+          </h1>
+
+          <p class="typing pink mt-5 text-sm md:text-base inline-block">
+            NIGHT CITY STUDENT SYSTEM
+          </p>
+
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+
+          <!-- Nama -->
+
+          <div>
+            <label class="text-cyan-300 text-sm">
+              Nama
+            </label>
+
+            <input
+              id="nama"
+              type="text"
+              class="cyber-input mt-2"
+              placeholder="Masukkan Nama"
+            >
+          </div>
+
+          <!-- NIM -->
+
+          <div>
+            <label class="text-cyan-300 text-sm">
+              NIM
+            </label>
+
+            <input
+              id="nim"
+              type="text"
+              class="cyber-input mt-2"
+              placeholder="Masukkan NIM"
+            >
+          </div>
+
+          <!-- Gender -->
+
+          <div>
+            <label class="text-cyan-300 text-sm">
+              Gender
+            </label>
+
+            <select
+              id="gender"
+              class="cyber-input mt-2"
+            >
+
+              <option>Laki-laki</option>
+              <option>Perempuan</option>
+
+            </select>
+          </div>
+
+          <!-- Kelas -->
+
+          <div>
+            <label class="text-cyan-300 text-sm">
+              Kelas
+            </label>
+
+            <select
+              id="kelas"
+              class="cyber-input mt-2"
+            >
+
+              <option>A</option>
+              <option>B</option>
+              <option>C</option>
+              <option>D</option>
+              <option>E</option>
+
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Alamat -->
+
+        <div class="mt-6">
+
+          <label class="text-cyan-300 text-sm">
+            Alamat
+          </label>
+
+          <textarea
+            id="alamat"
+            rows="5"
+            class="cyber-input mt-2"
+            placeholder="Masukkan Alamat"
+          ></textarea>
+
+        </div>
+
+        <!-- Button -->
+
+        <button
+          onclick="showIDCard()"
+          class="cyber-btn w-full py-4 rounded-2xl mt-8 text-lg"
+        >
+
+          SHOW ID CARD
+
+        </button>
+
+      </div>
+
+      <!-- ================= ID CARD SIDE ================= -->
+
+      <div
+        id="idCard"
+        class="card-face card-back scanline text-white p-10"
+      >
+
+        <div class="flex justify-between items-start">
+
+          <div>
+
+            <h1 class="text-5xl font-black neon tracking-[5px]">
+              NIGHT CITY
+            </h1>
+
+            <p class="pink mt-3">
+              EDGERUNNER STUDENT ACCESS
+            </p>
+
+          </div>
+
+          <!-- Fake Avatar -->
+
+          <div class="w-32 h-32 rounded-2xl border border-cyan-300 bg-cyan-400/10 flex items-center justify-center">
+
+            <span class="text-cyan-300 text-2xl">
+              ID
+            </span>
+
+          </div>
+
+        </div>
+
+        <!-- Data -->
+
+        <div class="mt-12 space-y-6 text-xl">
+
+          <p>
+            <span class="text-cyan-300">
+              NAMA :
+            </span>
+
+            <span id="cardNama"></span>
+          </p>
+
+          <p>
+            <span class="text-cyan-300">
+              NIM :
+            </span>
+
+            <span id="cardNim"></span>
+          </p>
+
+          <p>
+            <span class="text-cyan-300">
+              GENDER :
+            </span>
+
+            <span id="cardGender"></span>
+          </p>
+
+          <p>
+            <span class="text-cyan-300">
+              KELAS :
+            </span>
+
+            <span id="cardKelas"></span>
+          </p>
+
+          <p>
+            <span class="text-cyan-300">
+              ALAMAT :
+            </span>
+
+            <span id="cardAlamat"></span>
+          </p>
+
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="absolute bottom-10 left-10 right-10 flex gap-5">
+
+          <!-- BACK -->
+
+          <button
+            onclick="backToForm()"
+            class="w-1/2 py-4 rounded-2xl bg-gray-700 hover:bg-gray-600 transition text-lg"
+          >
+
+            BACK
+
+          </button>
+
+          <!-- DOWNLOAD -->
+
+          <button
+            onclick="downloadID()"
+            class="cyber-btn w-1/2 py-4 rounded-2xl text-lg"
+          >
+
+            DOWNLOAD ID
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+  const flipCard = document.getElementById("flipCard");
+
+  function showIDCard(){
+
+    // Ambil data form
+
+    const nama = document.getElementById("nama").value;
+    const nim = document.getElementById("nim").value;
+    const gender = document.getElementById("gender").value;
+    const kelas = document.getElementById("kelas").value;
+    const alamat = document.getElementById("alamat").value;
+
+    // Masukkan ke card
+
+    document.getElementById("cardNama").innerText = nama;
+    document.getElementById("cardNim").innerText = nim;
+    document.getElementById("cardGender").innerText = gender;
+    document.getElementById("cardKelas").innerText = kelas;
+    document.getElementById("cardAlamat").innerText = alamat;
+
+    // Flip animation
+
+    flipCard.classList.add("flipped");
+
+  }
+
+  function backToForm(){
+
+    // Balik ke form
+
+    flipCard.classList.remove("flipped");
+
+  }
+
+  function downloadID(){
+
+    html2canvas(document.getElementById("idCard")).then(canvas=>{
+
+      const link = document.createElement("a");
+
+      link.download = "Cyberpunk-ID-Card.png";
+
+      link.href = canvas.toDataURL();
+
+      link.click();
+
+    });
+
+  }
+
+</script>
+
+</body>
+</html>
